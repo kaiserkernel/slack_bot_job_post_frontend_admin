@@ -47,7 +47,9 @@ function SettingsPage() {
   const save = async () => {
     setSaving(true);
     const updates = Object.entries(form).map(([key, value]) =>
-      supabase.from("settings").upsert({ key, value }, { onConflict: "key" }),
+      supabase
+        .from("settings")
+        .upsert({ key, value: value as never }, { onConflict: "key" }),
     );
     const results = await Promise.all(updates);
     setSaving(false);
