@@ -19,18 +19,10 @@ export function useAuthState(): AuthState {
   useEffect(() => {
     let mounted = true;
 
-    const refresh = async (userId: string | null, email: string | null) => {
-      if (!userId) {
-        if (mounted) setState({ loading: false, userId: null, email: null, isAdmin: false });
-        return;
-      }
-      const { data } = await supabase
-        .from("user_roles")
-        .select("role")
-        .eq("user_id", userId)
-        .eq("role", "admin")
-        .maybeSingle();
-      if (mounted) setState({ loading: false, userId, email, isAdmin: !!data });
+    const refresh = (userId: string | null, email: string | null) => {
+      if (!mounted) return;
+      // All authenticated users of this dashboard are admins.
+      setState({ loading: false, userId, email, isAdmin: !!userId });
     };
 
     supabase.auth.getUser().then(({ data }) => {
