@@ -14,16 +14,305 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      duplicate_attempts: {
+        Row: {
+          attempted_by_user_id: string | null
+          created_at: string
+          id: string
+          job_title: string | null
+          normalized_job_key: string
+          original_job_id: string | null
+          upwork_url: string
+        }
+        Insert: {
+          attempted_by_user_id?: string | null
+          created_at?: string
+          id?: string
+          job_title?: string | null
+          normalized_job_key: string
+          original_job_id?: string | null
+          upwork_url: string
+        }
+        Update: {
+          attempted_by_user_id?: string | null
+          created_at?: string
+          id?: string
+          job_title?: string | null
+          normalized_job_key?: string
+          original_job_id?: string | null
+          upwork_url?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "duplicate_attempts_attempted_by_user_id_fkey"
+            columns: ["attempted_by_user_id"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "duplicate_attempts_original_job_id_fkey"
+            columns: ["original_job_id"]
+            isOneToOne: false
+            referencedRelation: "jobs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      jobs: {
+        Row: {
+          created_at: string
+          fixed_budget: number | null
+          hourly_rate: number | null
+          id: string
+          job_title: string
+          job_type: string
+          normalized_job_key: string
+          posted_by_user_id: string | null
+          poster_note: string | null
+          slack_channel_id: string | null
+          slack_message_ts: string | null
+          slack_message_url: string | null
+          status: string | null
+          updated_at: string
+          upwork_url: string
+        }
+        Insert: {
+          created_at?: string
+          fixed_budget?: number | null
+          hourly_rate?: number | null
+          id?: string
+          job_title: string
+          job_type: string
+          normalized_job_key: string
+          posted_by_user_id?: string | null
+          poster_note?: string | null
+          slack_channel_id?: string | null
+          slack_message_ts?: string | null
+          slack_message_url?: string | null
+          status?: string | null
+          updated_at?: string
+          upwork_url: string
+        }
+        Update: {
+          created_at?: string
+          fixed_budget?: number | null
+          hourly_rate?: number | null
+          id?: string
+          job_title?: string
+          job_type?: string
+          normalized_job_key?: string
+          posted_by_user_id?: string | null
+          poster_note?: string | null
+          slack_channel_id?: string | null
+          slack_message_ts?: string | null
+          slack_message_url?: string | null
+          status?: string | null
+          updated_at?: string
+          upwork_url?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "jobs_posted_by_user_id_fkey"
+            columns: ["posted_by_user_id"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          display_name: string | null
+          email: string | null
+          id: string
+        }
+        Insert: {
+          created_at?: string
+          display_name?: string | null
+          email?: string | null
+          id: string
+        }
+        Update: {
+          created_at?: string
+          display_name?: string | null
+          email?: string | null
+          id?: string
+        }
+        Relationships: []
+      }
+      settings: {
+        Row: {
+          id: string
+          key: string
+          updated_at: string
+          value: Json
+        }
+        Insert: {
+          id?: string
+          key: string
+          updated_at?: string
+          value: Json
+        }
+        Update: {
+          id?: string
+          key?: string
+          updated_at?: string
+          value?: Json
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
+      users: {
+        Row: {
+          avatar_url: string | null
+          created_at: string
+          display_name: string | null
+          email: string | null
+          id: string
+          is_active: boolean | null
+          slack_name: string | null
+          slack_user_id: string
+          updated_at: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          created_at?: string
+          display_name?: string | null
+          email?: string | null
+          id?: string
+          is_active?: boolean | null
+          slack_name?: string | null
+          slack_user_id: string
+          updated_at?: string
+        }
+        Update: {
+          avatar_url?: string | null
+          created_at?: string
+          display_name?: string | null
+          email?: string | null
+          id?: string
+          is_active?: boolean | null
+          slack_name?: string | null
+          slack_user_id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      votes: {
+        Row: {
+          created_at: string
+          id: string
+          job_id: string
+          note: string | null
+          suggested_fixed_budget: number | null
+          suggested_hourly_rate: number | null
+          updated_at: string
+          vote_type: string
+          voter_user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          job_id: string
+          note?: string | null
+          suggested_fixed_budget?: number | null
+          suggested_hourly_rate?: number | null
+          updated_at?: string
+          vote_type: string
+          voter_user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          job_id?: string
+          note?: string | null
+          suggested_fixed_budget?: number | null
+          suggested_hourly_rate?: number | null
+          updated_at?: string
+          vote_type?: string
+          voter_user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "votes_job_id_fkey"
+            columns: ["job_id"]
+            isOneToOne: false
+            referencedRelation: "jobs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "votes_voter_user_id_fkey"
+            columns: ["voter_user_id"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      weekly_reports: {
+        Row: {
+          created_at: string
+          id: string
+          report_text: string
+          slack_message_ts: string | null
+          week_end: string
+          week_start: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          report_text: string
+          slack_message_ts?: string | null
+          week_end: string
+          week_start: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          report_text?: string
+          slack_message_ts?: string | null
+          week_end?: string
+          week_start?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "member"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +439,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "member"],
+    },
   },
 } as const
