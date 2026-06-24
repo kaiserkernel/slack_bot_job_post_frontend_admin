@@ -34,7 +34,7 @@ function AuthPage() {
     if (email !== ALLOWED_EMAIL || password !== ALLOWED_PASSWORD) {
       return toast.error("Invalid credentials!");
     }
-    setLoading(false);
+    // setLoading(false);
     // setLoading(true);
     // const { error } = await supabase.auth.signInWithPassword({ email, password });
     // setLoading(false);
