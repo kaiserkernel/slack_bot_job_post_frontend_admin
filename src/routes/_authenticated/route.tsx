@@ -11,8 +11,8 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
   beforeLoad: async () => {
-    const { data, error } = await supabase.auth.getUser();
-    if (error || !data.user) throw redirect({ to: "/auth" });
+    // const { data, error } = await supabase.auth.getUser();
+    // if (error || !data.user) throw redirect({ to: "/auth" });
     return { user: data.user };
   },
   component: AuthenticatedLayout,
@@ -27,11 +27,7 @@ function AuthenticatedLayout() {
   }, [auth.loading, auth.userId, navigate]);
 
   if (auth.loading) {
-    return (
-      <div className="flex min-h-screen items-center justify-center text-sm text-muted-foreground">
-        Loading…
-      </div>
-    );
+    return <div className="flex min-h-screen items-center justify-center text-sm text-muted-foreground">Loading…</div>;
   }
 
   if (!auth.isAdmin) {
@@ -41,8 +37,8 @@ function AuthenticatedLayout() {
           <ShieldAlert className="mx-auto h-10 w-10 text-warning" />
           <h2 className="mt-4 text-xl font-semibold">Admin access required</h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            Your account doesn't have admin privileges. Ask an existing admin to grant
-            you the <code className="rounded bg-muted px-1 py-0.5 font-mono">admin</code> role.
+            Your account doesn't have admin privileges. Ask an existing admin to grant you the{" "}
+            <code className="rounded bg-muted px-1 py-0.5 font-mono">admin</code> role.
           </p>
           <Button
             variant="outline"
