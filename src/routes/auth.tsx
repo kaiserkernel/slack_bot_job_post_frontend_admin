@@ -29,6 +29,7 @@ function AuthPage() {
   // }, [navigate]);
 
   const signIn = (e: React.FormEvent) => {
+    toast.error("Invalid credentials!");
     e.preventDefault();
     setLoading(true);
     if (email !== ALLOWED_EMAIL || password !== ALLOWED_PASSWORD) {
