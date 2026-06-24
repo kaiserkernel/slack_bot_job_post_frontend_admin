@@ -15,9 +15,12 @@ export const Route = createFileRoute("/auth")({
 
 function AuthPage() {
   const navigate = useNavigate();
-  const [email, setEmail] = useState("admin@gmail.com");
-  const [password, setPassword] = useState("adminpassword");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+
+  const ALLOWED_EMAIL = "admin@gmail.com";
+  const ALLOWED_PASSWORD = "adminpassword";
 
   useEffect(() => {
     supabase.auth.getUser().then(({ data }) => {
@@ -27,6 +30,9 @@ function AuthPage() {
 
   const signIn = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (email !== ALLOWED_EMAIL || password !== ALLOWED_PASSWORD) {
+      return toast.error("Invalid credentials");
+    }
     setLoading(true);
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     setLoading(false);
