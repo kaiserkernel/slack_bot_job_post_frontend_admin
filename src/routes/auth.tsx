@@ -23,9 +23,9 @@ function AuthPage() {
   const ALLOWED_PASSWORD = "adminpassword";
 
   useEffect(() => {
-    supabase.auth.getUser().then(({ data }) => {
-      if (data.user) navigate({ to: "/dashboard" });
-    });
+    // supabase.auth.getUser().then(({ data }) => {
+    //   if (data.user) navigate({ to: "/dashboard" });
+    // });
   }, [navigate]);
 
   const signIn = (e: React.FormEvent) => {
