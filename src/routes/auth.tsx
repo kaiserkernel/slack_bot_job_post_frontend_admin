@@ -32,7 +32,7 @@ function AuthPage() {
     e.preventDefault();
     setLoading(true);
     if (email !== ALLOWED_EMAIL || password !== ALLOWED_PASSWORD) {
-      return toast.error("Invalid credentials");
+      return toast.error("Invalid credentials!");
     }
     setLoading(false);
     // setLoading(true);
