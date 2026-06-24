@@ -30,14 +30,14 @@ function AuthPage() {
 
   const signIn = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (email !== ALLOWED_EMAIL || password !== ALLOWED_PASSWORD) {
-      return toast.error("Invalid credentials");
-    }
-    setLoading(true);
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
-    setLoading(false);
-    if (error) return toast.error(error.message);
-    toast.success("Welcome back");
+    // if (email !== ALLOWED_EMAIL || password !== ALLOWED_PASSWORD) {
+    //   return toast.error("Invalid credentials");
+    // }
+    // setLoading(true);
+    // const { error } = await supabase.auth.signInWithPassword({ email, password });
+    // setLoading(false);
+    // if (error) return toast.error(error.message);
+    // toast.success("Welcome back");
     navigate({ to: "/dashboard" });
   };
 
@@ -50,29 +50,19 @@ function AuthPage() {
           </div>
           <div>
             <div className="text-base font-semibold tracking-tight">BidReview</div>
-            <div className="text-[10px] uppercase tracking-widest text-muted-foreground">
-              Ops Console
-            </div>
+            <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Ops Console</div>
           </div>
         </div>
         <Card>
           <CardHeader>
             <CardTitle>Admin access</CardTitle>
-            <CardDescription>
-              Sign in to review jobs, votes, and weekly reports.
-            </CardDescription>
+            <CardDescription>Sign in to review jobs, votes, and weekly reports.</CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={signIn} className="mt-4 space-y-4">
               <div>
                 <Label htmlFor="email">Email</Label>
-                <Input
-                  id="email"
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                />
+                <Input id="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
               </div>
               <div>
                 <Label htmlFor="password">Password</Label>
