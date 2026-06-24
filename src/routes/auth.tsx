@@ -28,7 +28,7 @@ function AuthPage() {
     });
   }, [navigate]);
 
-  const signIn = async (e: React.FormEvent) => {
+  const signIn = (e: React.FormEvent) => {
     e.preventDefault();
     // if (email !== ALLOWED_EMAIL || password !== ALLOWED_PASSWORD) {
     //   return toast.error("Invalid credentials");
