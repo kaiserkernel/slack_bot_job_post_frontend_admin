@@ -58,7 +58,7 @@ function AuthPage() {
         </div>
         <Card>
           <CardHeader>
-            <CardTitle>Admin access</CardTitle>
+            <CardTitle>Admin access!!</CardTitle>
             <CardDescription>Sign in to review jobs, votes, and weekly reports.</CardDescription>
           </CardHeader>
           <CardContent>
