@@ -22,11 +22,11 @@ function AuthPage() {
   const ALLOWED_EMAIL = "admin@gmail.com";
   const ALLOWED_PASSWORD = "adminpassword";
 
-  useEffect(() => {
-    // supabase.auth.getUser().then(({ data }) => {
-    //   if (data.user) navigate({ to: "/dashboard" });
-    // });
-  }, [navigate]);
+  // useEffect(() => {
+  // supabase.auth.getUser().then(({ data }) => {
+  //   if (data.user) navigate({ to: "/dashboard" });
+  // });
+  // }, [navigate]);
 
   const signIn = (e: React.FormEvent) => {
     e.preventDefault();
